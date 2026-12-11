@@ -935,7 +935,6 @@ class Tab implements PictureListener {
             return null;
         }
 
-        @Override
         public void openFileChooser(ValueCallback<Uri> uploadMsg, String acceptType, String capture) {
             if (mInForeground) {
                 mWebViewController.openFileChooser(uploadMsg, acceptType, capture);
@@ -1751,12 +1750,12 @@ class Tab implements PictureListener {
 
     protected void capture() {
         if (mMainView == null || mCapture == null) return;
-        if (mMainView.getContentWidth() <= 0 || mMainView.getContentHeight() <= 0) {
+        if (mMainView.getWidth() <= 0 || mMainView.getContentHeight() <= 0) {
             return;
         }
         Canvas c = new Canvas(mCapture);
         final int left = mMainView.getScrollX();
-        final int top = mMainView.getScrollY() + mMainView.getVisibleTitleHeight();
+        final int top = mMainView.getScrollY();
         int state = c.save();
         c.translate(-left, -top);
         float scale = mCaptureWidth / (float) mMainView.getWidth();

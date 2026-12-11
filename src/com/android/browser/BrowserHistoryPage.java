@@ -37,7 +37,7 @@ import android.graphics.BitmapFactory;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
-import android.provider.Browser;
+import com.android.browser.compat.Browser;
 import android.provider.BrowserContract;
 import android.provider.BrowserContract.Combined;
 import android.view.ContextMenu;

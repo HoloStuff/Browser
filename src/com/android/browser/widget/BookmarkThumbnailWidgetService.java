@@ -89,8 +89,8 @@ public class BookmarkThumbnailWidgetService extends RemoteViewsService {
     }
 
     static void deleteWidgetState(Context context, int widgetId) {
-        File file = context.getSharedPrefsFile(
-                String.format("widgetState-%d", widgetId));
+        File file = new File(context.getApplicationInfo().dataDir + "/shared_prefs/"
+                + String.format("widgetState-%d.xml", widgetId));
         if (file.exists()) {
             if (!file.delete()) {
                 file.deleteOnExit();
@@ -121,7 +121,7 @@ public class BookmarkThumbnailWidgetService extends RemoteViewsService {
      *  Checks for any state files that may have not received onDeleted
      */
     static void removeOrphanedStates(Context context, int[] widgetIds) {
-        File prefsDirectory = context.getSharedPrefsFile("null").getParentFile();
+        File prefsDirectory = new File(context.getApplicationInfo().dataDir + "/shared_prefs");
         File[] widgetStates = prefsDirectory.listFiles(new StateFilter(widgetIds));
         if (widgetStates != null) {
             for (File f : widgetStates) {
@@ -247,14 +247,14 @@ public class BookmarkThumbnailWidgetService extends RemoteViewsService {
                     views.setImageViewResource(R.id.thumb, R.drawable.thumb_bookmark_widget_folder_holo);
                 }
                 views.setImageViewResource(R.id.favicon, R.drawable.ic_bookmark_widget_bookmark_holo_dark);
-                views.setDrawableParameters(R.id.thumb, true, 0, -1, null, -1);
+                // setDrawableParameters omitted in standalone build
             } else {
                 // RemoteViews require a valid bitmap config
                 Options options = new Options();
                 options.inPreferredConfig = Config.ARGB_8888;
                 Bitmap thumbnail = null, favicon = null;
                 byte[] blob = mBookmarks.getBlob(BOOKMARK_INDEX_THUMBNAIL);
-                views.setDrawableParameters(R.id.thumb, true, 255, -1, null, -1);
+                // setDrawableParameters omitted in standalone build
                 if (blob != null && blob.length > 0) {
                     thumbnail = BitmapFactory.decodeByteArray(
                             blob, 0, blob.length, options);

@@ -27,7 +27,7 @@ import android.net.NetworkInfo;
 import android.os.Build;
 import android.os.Message;
 import android.preference.PreferenceManager;
-import android.provider.Browser;
+import com.android.browser.compat.Browser;
 import android.provider.Settings;
 import android.util.DisplayMetrics;
 import android.webkit.CookieManager;
@@ -182,7 +182,7 @@ public class BrowserSettings implements OnSharedPreferenceChangeListener,
             // the cost of one cached page is ~3M (measured using nytimes.com). For
             // low end devices, we only cache one page. For high end devices, we try
             // to cache more pages, currently choose 5.
-            if (ActivityManager.staticGetMemoryClass() > 16) {
+            if (((ActivityManager) mContext.getSystemService(Context.ACTIVITY_SERVICE)).getMemoryClass() > 16) {
                 mPageCacheCapacity = 5;
             }
             mWebStorageSizeManager = new WebStorageSizeManager(mContext,
@@ -251,7 +251,7 @@ public class BrowserSettings implements OnSharedPreferenceChangeListener,
         settings.setGeolocationEnabled(enableGeolocation());
         settings.setJavaScriptEnabled(enableJavascript());
         settings.setLightTouchEnabled(enableLightTouch());
-        settings.setNavDump(enableNavDump());
+        // settings.setNavDump(enableNavDump());
         settings.setDefaultTextEncodingName(getDefaultTextEncoding());
         settings.setDefaultZoom(getDefaultZoom());
         settings.setMinimumFontSize(getMinimumFontSize());
@@ -266,11 +266,12 @@ public class BrowserSettings implements OnSharedPreferenceChangeListener,
         settings.setSaveFormData(saveFormdata());
         settings.setUseWideViewPort(isWideViewport());
 
-        String ua = mCustomUserAgents.get(settings);
-        if (ua != null) {
-            settings.setUserAgentString(ua);
+        if (mCustomUserAgents.get(settings) != null) {
+            String desktopUa = getDesktopUserAgent();
+            mCustomUserAgents.put(settings, desktopUa);
+            settings.setUserAgentString(desktopUa);
         } else {
-            settings.setUserAgentString(USER_AGENTS[getUserAgent()]);
+            settings.setUserAgentString(getMobileUserAgent());
         }
     }
 
@@ -488,6 +489,22 @@ public class BrowserSettings implements OnSharedPreferenceChangeListener,
         return view != null && mCustomUserAgents.get(view.getSettings()) != null;
     }
 
+    public String getMobileUserAgent() {
+        String custom = mPrefs.getString(PREF_CUSTOM_MOBILE_USER_AGENT, "");
+        if (custom != null && custom.trim().length() > 0) {
+            return custom.trim();
+        }
+        return USER_AGENTS[getUserAgent()];
+    }
+
+    public String getDesktopUserAgent() {
+        String custom = mPrefs.getString(PREF_CUSTOM_DESKTOP_USER_AGENT, DESKTOP_USERAGENT);
+        if (custom != null && custom.trim().length() > 0) {
+            return custom.trim();
+        }
+        return DESKTOP_USERAGENT;
+    }
+
     public void toggleDesktopUseragent(WebView view) {
         if (view == null) {
             return;
@@ -495,10 +512,11 @@ public class BrowserSettings implements OnSharedPreferenceChangeListener,
         WebSettings settings = view.getSettings();
         if (mCustomUserAgents.get(settings) != null) {
             mCustomUserAgents.remove(settings);
-            settings.setUserAgentString(USER_AGENTS[getUserAgent()]);
+            settings.setUserAgentString(getMobileUserAgent());
         } else {
-            mCustomUserAgents.put(settings, DESKTOP_USERAGENT);
-            settings.setUserAgentString(DESKTOP_USERAGENT);
+            String desktopUa = getDesktopUserAgent();
+            mCustomUserAgents.put(settings, desktopUa);
+            settings.setUserAgentString(desktopUa);
         }
     }
 

@@ -35,7 +35,6 @@ import android.widget.TextView;
 import com.android.browser.BreadCrumbView;
 import com.android.browser.BrowserBookmarksAdapter;
 import com.android.browser.R;
-import com.android.internal.view.menu.MenuBuilder;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -163,21 +162,13 @@ public class BookmarkExpandableView extends ExpandableListView
 
         ContextMenuInfo menuInfo = getContextMenuInfo();
 
-        // Sets the current menu info so all items added to menu will have
-        // my extra info set.
-        ((MenuBuilder)menu).setCurrentMenuInfo(menuInfo);
-
         onCreateContextMenu(menu);
         if (mOnCreateContextMenuListener != null) {
             mOnCreateContextMenuListener.onCreateContextMenu(menu, this, menuInfo);
         }
 
-        // Clear the extra information so subsequent items that aren't mine don't
-        // have my extra info.
-        ((MenuBuilder)menu).setCurrentMenuInfo(null);
-
-        if (mParent != null) {
-            mParent.createContextMenu(menu);
+        if (getParent() != null) {
+            getParent().createContextMenu(menu);
         }
     }
 

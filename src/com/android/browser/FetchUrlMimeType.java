@@ -69,7 +69,7 @@ class FetchUrlMimeType extends Thread {
         AndroidHttpClient client = AndroidHttpClient.newInstance(mUserAgent);
         HttpHost httpHost;
         try {
-            httpHost = Proxy.getPreferredHttpHost(mContext, mUri);
+            httpHost = null;
             if (httpHost != null) {
                 ConnRouteParams.setDefaultProxy(client.getParams(), httpHost);
             }

@@ -98,6 +98,8 @@ public interface PreferenceKeys {
     static final String PREF_REMEMBER_PASSWORDS = "remember_passwords";
     static final String PREF_SAVE_FORMDATA = "save_formdata";
     static final String PREF_SHOW_SECURITY_WARNINGS = "show_security_warnings";
+    static final String PREF_CUSTOM_MOBILE_USER_AGENT = "custom_mobile_user_agent";
+    static final String PREF_CUSTOM_DESKTOP_USER_AGENT = "custom_desktop_user_agent";
 
     // ----------------------
     // Keys for bandwidth_preferences.xml

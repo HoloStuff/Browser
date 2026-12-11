@@ -406,9 +406,14 @@ public class WebStorageSizeManager {
                     WebsiteSettingsFragment.class.getName());
             PendingIntent contentIntent =
                 PendingIntent.getActivity(mContext, 0, intent, 0);
-            Notification notification = new Notification(icon, title, when);
-            notification.setLatestEventInfo(mContext, title, text, contentIntent);
-            notification.flags |= Notification.FLAG_AUTO_CANCEL;
+            Notification notification = new Notification.Builder(mContext)
+                    .setSmallIcon(icon)
+                    .setContentTitle(title)
+                    .setContentText(text)
+                    .setWhen(when)
+                    .setContentIntent(contentIntent)
+                    .setAutoCancel(true)
+                    .build();
             // Fire away.
             String ns = Context.NOTIFICATION_SERVICE;
             NotificationManager mgr =

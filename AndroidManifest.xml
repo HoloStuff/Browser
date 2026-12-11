@@ -16,11 +16,9 @@
  */
 -->
 
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.android.browser">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <original-package android:name="com.android.browser" />
-
-    <permission android:name="com.android.browser.permission.PRELOAD"
+    <permission android:name="${applicationId}.permission.PRELOAD"
         android:label="@string/permission_preload_label"
         android:protectionLevel="signatureOrSystem" />
 
@@ -55,11 +53,9 @@
                    android:taskAffinity="android.task.browser" >
 
         <provider android:name=".provider.BrowserProvider2"
-                  android:authorities="com.android.browser;browser"
+                  android:authorities="${applicationId}"
                   android:multiprocess="false"
-                  android:exported="true"
-                  android:readPermission="com.android.browser.permission.READ_HISTORY_BOOKMARKS"
-                  android:writePermission="com.android.browser.permission.WRITE_HISTORY_BOOKMARKS">
+                  android:exported="false">
             <path-permission android:path="/bookmarks/search_suggest_query"
                     android:readPermission="android.permission.GLOBAL_SEARCH" />
         </provider>
@@ -153,7 +149,9 @@
 
         </activity>
 
-        <activity android:name="BrowserPreferencesPage" android:label="@string/menu_preferences">
+        <activity android:name="BrowserPreferencesPage"
+                  android:label="@string/menu_preferences"
+                  android:theme="@android:style/Theme.Holo">
             <intent-filter>
                <action android:name="android.intent.action.MANAGE_NETWORK_USAGE" />
                <category android:name="android.intent.category.DEFAULT" />
@@ -235,8 +233,7 @@
         <!-- For custom home pages (like most visited) -->
         <provider
             android:name=".homepages.HomeProvider"
-            android:authorities="com.android.browser.home"
-            android:readPermission="com.android.browser.permission.READ_HISTORY_BOOKMARKS"
+            android:authorities="${applicationId}.home"
             android:exported="false" />
 
         <receiver android:name=".AccountsChangedReceiver">
@@ -246,7 +243,7 @@
         </receiver>
 
         <receiver android:name=".PreloadRequestReceiver"
-             android:permission="com.android.browser.permission.PRELOAD" >
+             android:permission="${applicationId}.permission.PRELOAD" >
              <intent-filter>
                  <action android:name="android.intent.action.PRELOAD"/>
                  <data android:scheme="http" />
@@ -254,7 +251,7 @@
          </receiver>
 
         <provider android:name=".provider.SnapshotProvider"
-                  android:authorities="com.android.browser.snapshots"
+                  android:authorities="${applicationId}.snapshots"
                   android:exported="false" />
 
     </application>

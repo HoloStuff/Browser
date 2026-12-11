@@ -233,7 +233,7 @@ public class RequestHandler extends Thread {
 
     void writeResource(String fileName) throws IOException {
         Resources res = mContext.getResources();
-        String packageName = R.class.getPackage().getName();
+        String packageName = mContext.getPackageName();
         int id = res.getIdentifier(fileName, null, packageName);
         if (id != 0) {
             InputStream in = res.openRawResource(id);

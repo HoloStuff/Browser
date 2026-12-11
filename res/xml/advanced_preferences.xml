@@ -91,6 +91,22 @@
 
     </PreferenceCategory>
 
+    <PreferenceCategory android:title="@string/pref_user_agent_category">
+
+        <EditTextPreference
+                android:key="custom_mobile_user_agent"
+                android:title="@string/pref_custom_mobile_ua_title"
+                android:dialogTitle="@string/pref_custom_mobile_ua_title"
+                android:defaultValue="" />
+
+        <EditTextPreference
+                android:key="custom_desktop_user_agent"
+                android:title="@string/pref_custom_desktop_ua_title"
+                android:dialogTitle="@string/pref_custom_desktop_ua_title"
+                android:defaultValue="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/534.24 (KHTML, like Gecko) Chrome/11.0.696.34 Safari/534.24" />
+
+    </PreferenceCategory>
+
     <PreferenceCategory android:title="@string/pref_extras_reset_default_title">
         <com.android.browser.BrowserYesNoPreference
                 android:key="reset_default_preferences"

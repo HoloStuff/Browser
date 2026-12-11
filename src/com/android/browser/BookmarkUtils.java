@@ -37,7 +37,7 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.PaintDrawable;
 import android.net.Uri;
 import android.os.Message;
-import android.provider.Browser;
+import com.android.browser.compat.Browser;
 import android.provider.BrowserContract;
 
 public class BookmarkUtils {

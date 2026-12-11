@@ -23,6 +23,7 @@ import com.android.browser.R;
 import android.content.Intent;
 import android.content.res.Resources;
 import android.os.Bundle;
+import android.preference.EditTextPreference;
 import android.preference.ListPreference;
 import android.preference.Preference;
 import android.preference.PreferenceFragment;
@@ -68,6 +69,30 @@ public class AdvancedPreferencesFragment extends PreferenceFragment
         e = findPreference(PreferenceKeys.PREF_PLUGIN_STATE);
         e.setOnPreferenceChangeListener(this);
         updateListPreferenceSummary((ListPreference) e);
+
+        EditTextPreference mobileUa = (EditTextPreference) findPreference(
+                PreferenceKeys.PREF_CUSTOM_MOBILE_USER_AGENT);
+        if (mobileUa != null) {
+            mobileUa.setOnPreferenceChangeListener(this);
+            updateUserAgentSummary(mobileUa, mobileUa.getText(), true);
+        }
+
+        EditTextPreference desktopUa = (EditTextPreference) findPreference(
+                PreferenceKeys.PREF_CUSTOM_DESKTOP_USER_AGENT);
+        if (desktopUa != null) {
+            desktopUa.setOnPreferenceChangeListener(this);
+            updateUserAgentSummary(desktopUa, desktopUa.getText(), false);
+        }
+    }
+
+    private void updateUserAgentSummary(EditTextPreference pref, String value, boolean isMobile) {
+        if (value == null || value.trim().isEmpty()) {
+            pref.setSummary(isMobile
+                    ? getString(R.string.pref_custom_mobile_ua_summary_default)
+                    : "Default");
+        } else {
+            pref.setSummary(value.trim());
+        }
     }
 
     void updateListPreferenceSummary(ListPreference e) {
@@ -131,6 +156,12 @@ public class AdvancedPreferencesFragment extends PreferenceFragment
             lp.setValue((String) objValue);
             updateListPreferenceSummary(lp);
             return false;
+        } else if (pref.getKey().equals(PreferenceKeys.PREF_CUSTOM_MOBILE_USER_AGENT)) {
+            updateUserAgentSummary((EditTextPreference) pref, (String) objValue, true);
+            return true;
+        } else if (pref.getKey().equals(PreferenceKeys.PREF_CUSTOM_DESKTOP_USER_AGENT)) {
+            updateUserAgentSummary((EditTextPreference) pref, (String) objValue, false);
+            return true;
         }
         return false;
     }

@@ -35,16 +35,7 @@ public class Performance {
     private static boolean mInTrace;
 
     // Performance probe
-    private static final int[] SYSTEM_CPU_FORMAT = new int[] {
-            Process.PROC_SPACE_TERM | Process.PROC_COMBINE,
-            Process.PROC_SPACE_TERM | Process.PROC_OUT_LONG, // 1: user time
-            Process.PROC_SPACE_TERM | Process.PROC_OUT_LONG, // 2: nice time
-            Process.PROC_SPACE_TERM | Process.PROC_OUT_LONG, // 3: sys time
-            Process.PROC_SPACE_TERM | Process.PROC_OUT_LONG, // 4: idle time
-            Process.PROC_SPACE_TERM | Process.PROC_OUT_LONG, // 5: iowait time
-            Process.PROC_SPACE_TERM | Process.PROC_OUT_LONG, // 6: irq time
-            Process.PROC_SPACE_TERM | Process.PROC_OUT_LONG  // 7: softirq time
-    };
+    private static final int[] SYSTEM_CPU_FORMAT = new int[0];
 
     private static long mStart;
     private static long mProcessStart;
@@ -82,7 +73,7 @@ public class Performance {
         mStart = SystemClock.uptimeMillis();
         mProcessStart = Process.getElapsedCpuTime();
         long[] sysCpu = new long[7];
-        if (Process.readProcFile("/proc/stat", SYSTEM_CPU_FORMAT, null, sysCpu, null)) {
+        if (false) {
             mUserStart = sysCpu[0] + sysCpu[1];
             mSystemStart = sysCpu[2];
             mIdleStart = sysCpu[3];
@@ -93,7 +84,7 @@ public class Performance {
 
     static void onPageFinished(String url) {
         long[] sysCpu = new long[7];
-        if (Process.readProcFile("/proc/stat", SYSTEM_CPU_FORMAT, null, sysCpu, null)) {
+        if (false) {
             String uiInfo =
                     "UI thread used " + (SystemClock.currentThreadTimeMillis() - mUiStart) + " ms";
             if (LOGD_ENABLED) {

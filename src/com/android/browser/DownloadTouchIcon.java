@@ -115,7 +115,7 @@ class DownloadTouchIcon extends AsyncTask<String, Void, Void> {
 
             try {
                 client = AndroidHttpClient.newInstance(mUserAgent);
-                HttpHost httpHost = Proxy.getPreferredHttpHost(mContext, url);
+                HttpHost httpHost = null;
                 if (httpHost != null) {
                     ConnRouteParams.setDefaultProxy(client.getParams(), httpHost);
                 }
